@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RentLocally — Customer Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="d-flex flex-column flex-md-row vh-100 bg-light overflow-hidden">
+
+<div class="row g-0 h-100 w-100">
+  <!-- LEFT PANEL -->
+  <div class="col-12 col-md-5 left-panel">
+  <div class="brand">
+    <div class="brand-icon">🏠</div>
+    <div class="brand-name">Rent<span>Locally</span></div>
+  </div>
+
+  <div class="left-content">
+    <h1 class="left-tagline">Your one-stop<br><em>rental</em> place<br>for everything.</h1>
+    <p class="left-sub">We provide a wide range of reliable and high-quality services to meet your residential and business needs.From home maintenance to advanced IT solutions,our skilled professionals ensure efficient,safe and timely service every time.
+
+    </p>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span class="feature-text">Verified local service providers</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span class="feature-text">Instant booking , scheduling and delivery</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span class="feature-text">Secure payments & document sharing</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-dot"></div>
+        <span class="feature-text">Local insights & trusted reviews</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative SVG skyline -->
+  <svg class="skyline" viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect x="10" y="60" width="30" height="60" fill="white"/>
+    <rect x="15" y="40" width="20" height="60" fill="white"/>
+    <rect x="50" y="70" width="25" height="50" fill="white"/>
+    <rect x="85" y="30" width="40" height="90" fill="white"/>
+    <rect x="90" y="10" width="30" height="90" fill="white"/>
+    <rect x="135" y="55" width="35" height="65" fill="white"/>
+    <rect x="180" y="40" width="20" height="80" fill="white"/>
+    <rect x="185" y="20" width="10" height="80" fill="white"/>
+    <rect x="210" y="65" width="30" height="55" fill="white"/>
+    <rect x="250" y="35" width="45" height="85" fill="white"/>
+    <rect x="255" y="15" width="35" height="85" fill="white"/>
+    <rect x="305" y="50" width="28" height="70" fill="white"/>
+    <rect x="343" y="70" width="22" height="50" fill="white"/>
+    <rect x="375" y="25" width="50" height="95" fill="white"/>
+    <rect x="380" y="5" width="40" height="95" fill="white"/>
+    <rect x="435" y="55" width="30" height="65" fill="white"/>
+    <rect x="475" y="45" width="25" height="75" fill="white"/>
+  </svg>
+
+  <div class="left-footer">© 2026 RentLocally Inc. All rights reserved.</div>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="right-panel">
+  <div class="auth-card">
+
+    <!-- TABS -->
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('login')">Sign In</button>
+      <button class="tab-btn" onclick="switchTab('register')">Create Account</button>
+    </div>
+
+    <!-- LOGIN FORM -->
+     <div class="form-panel active" id="login-panel">
+     
+       <p class="form-subtitle">Sign in to manage your rentals and saved listings.</p>
+
+       <!-- Step 1: Enter email/phone -->
+       <div id="login-step1">
+         <div class="field-group">
+           <div class="field">
+             <label>Email / Phone no</label>
+             <div class="input-wrap">
+               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+               <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email">
+             </div>
+           </div>
+         </div>
+         <button class="btn-primary" onclick="sendLoginOtp()">
+           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+           Send OTP
+         </button>
+       </div>
+
+        <!-- Step 2: Enter OTP -->
+        <div id="login-step2" style="display:none;">
+          
+          
+
+          <div class="field-group">
+            <div class="field">
+              <label>OTP</label>
+              <div class="input-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8l-6 6 1.41-1.41L12 12l6-6-1.41-1.41L12 10z"/></svg>
+                <input type="text" id="login-otp" placeholder="Enter 6-digit OTP" autocomplete="one-time-code">
+              </div>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="verifyLoginOtp()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            Verify OTP
+          </button>
+        </div>
+
+        <div class="divider"><span>or continue with</span></div>
+
+       <p class="terms-text">
+         By signing in, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+       </p>
+     </div>
+
+    <!-- REGISTER FORM — multi-step -->
+    <div class="form-panel" id="register-panel">
+
+      <!-- STEP 1: Account Details -->
+      <div id="reg-step-1">
+        <h2 class="form-title">Create account</h2>
+        <p class="form-subtitle">Step 1 of 3 — Your basic details.</p>
+
+        <!-- Stepper -->
+        <div class="stepper">
+          <div class="step active" id="s1"><div class="step-circle">1</div><div class="step-label">Account</div></div>
+          <div class="step" id="s2"><div class="step-circle">2</div><div class="step-label">Documents</div></div>
+          <div class="step" id="s3"><div class="step-circle">3</div><div class="step-label">Review</div></div>
+        </div>
+
+        <div class="field-group">
+          <div class="field-row">
+            <div class="field">
+              <label>First Name</label>
+              <div class="input-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="r-fname" placeholder="Aarav" autocomplete="given-name">
+              </div>
+            </div>
+            <div class="field">
+              <label>Last Name</label>
+              <div class="input-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" id="r-lname" placeholder="Sharma" autocomplete="family-name">
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Email Address</label>
+            <div class="input-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+              <input type="email" id="r-email" placeholder="you@example.com" autocomplete="email">
+            </div>
+          </div>
+          <div class="field">
+            <label>Phone Number</label>
+            <div class="input-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13 19.79 19.79 0 0 1 1.61 4.44 2 2 0 0 1 3.58 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.08 6.08l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <input type="tel" id="r-phone" placeholder="+91 98765 43210" autocomplete="tel">
+            </div>
+          </div>
+           
+            <div class="field">
+              <label>Permanent Address</label>
+              <div class="input-wrap">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2 2z"/></svg>
+              </div>
+              <input type="text" id="r-perm-address" placeholder="Permanent residential address">
+            </div>
+            
+            <!-- Permanent Address Details -->
+            <div class="field-group">
+              <div class="field-row">
+                <div class="field">
+                  <label>Area</label>
+                  <div class="input-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </div>
+                  <input type="text" id="r-perm-area" placeholder="Koramangala">
+                </div>
+                <div class="field">
+                  <label>Pincode</label>
+                  <div class="input-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="9 9 12 12 15 9"/></svg>
+                  </div>
+                  <input type="text" id="r-perm-pincode" placeholder="560034" inputmode="numeric" maxlength="6">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label>District</label>
+                  <div class="input-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </div>
+                  <input type="text" id="r-perm-district" placeholder="Bengaluru Urban">
+                </div>
+                <div class="field">
+                  <label>State</label>
+                  <div class="input-wrap">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+  </div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+</body>
+</html>
